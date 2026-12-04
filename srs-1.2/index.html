@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="СРС 1.2 — Обслуживание и настройка ПК. Назаренко Роман, группа 2ПВТ-25-2">
+  <meta name="author" content="Назаренко Роман">
+  <title>Обслуживание и настройка ПК — Назаренко Роман</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <header class="header" id="top">
+    <div class="header__bar">
+      <a class="header__logo" href="#top">🖥️ Обслуживание и настройка ПК</a>
+      <div class="header__actions">
+        <button class="btn btn--icon" id="themeToggle" type="button" aria-label="Переключить тёмную тему" aria-pressed="false">🌙</button>
+        <button class="btn btn--icon header__burger" id="burger" type="button" aria-label="Открыть меню тем" aria-expanded="false" aria-controls="sidebar">☰</button>
+      </div>
+    </div>
+
+    <article class="student" aria-labelledby="studentName">
+      <img class="student__photo" src="media/img/avatar.svg" alt="Аватар студента Назаренко Романа" width="120" height="120">
+      <div class="student__info">
+        <h1 class="student__name" id="studentName">Назаренко Роман</h1>
+        <p class="student__meta">Группа <strong>2ПВТ-25-2</strong> · 2 курс · Программное обеспечение вычислительной техники</p>
+        <p class="student__about">Интересуюсь сборкой и обслуживанием компьютеров, системным администрированием и веб-разработкой. Люблю разбираться, как железо и операционная система работают вместе, и автоматизировать рутинные задачи.</p>
+        <p class="student__contacts">GitHub: <a href="https://github.com/pox9803-ops" target="_blank" rel="noopener">github.com/pox9803-ops</a></p>
+      </div>
+    </article>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Меню выбора тем">
+      <label class="sidebar__label" for="search">Поиск по темам</label>
+      <input class="sidebar__search" id="search" type="search" placeholder="Например: BIOS" autocomplete="off">
+      <nav id="topicNav" aria-label="Темы СРС"></nav>
+    </aside>
+
+    <main class="main" id="main">
+      <section class="intro" id="intro" aria-labelledby="introTitle">
+        <h2 id="introTitle">СРС 1.2 — РО 1.2</h2>
+        <p>Обслуживание, настройка аппаратно-программного обеспечения компьютера и установка операционных систем персонального компьютера. Сайт раскрывает все 36 тем, сгруппированных в 4 раздела. Выберите тему в меню или воспользуйтесь поиском.</p>
+
+        <div class="slider" id="slider" aria-roledescription="карусель" aria-label="Галерея схем">
+          <div class="slider__track" id="sliderTrack"></div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Предыдущий слайд">‹</button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Следующий слайд">›</button>
+          <div class="slider__dots" id="sliderDots"></div>
+        </div>
+      </section>
+
+      <div id="topics"></div>
+
+      <section class="news" id="news" aria-labelledby="newsTitle">
+        <h2 id="newsTitle">📰 Новости и тренды 2024–2025</h2>
+        <div class="news__grid">
+          <article class="card">
+            <h3>Windows 11 24H2</h3>
+            <time datetime="2024-10-01">1 октября 2024</time>
+            <p>Microsoft выпустила крупное обновление Windows 11 версии 24H2: новые требования к процессору (SSE4.2/POPCNT), Wi‑Fi 7, улучшения энергосбережения.</p>
+            <a href="https://learn.microsoft.com/windows/release-health/status-windows-11-24h2" target="_blank" rel="noopener">learn.microsoft.com</a>
+          </article>
+          <article class="card">
+            <h3>Конец поддержки Windows 10</h3>
+            <time datetime="2025-10-14">14 октября 2025</time>
+            <p>Поддержка Windows 10 завершена; пользователям рекомендуется переход на Windows 11 или программа расширенных обновлений ESU.</p>
+            <a href="https://www.microsoft.com/windows/end-of-support" target="_blank" rel="noopener">microsoft.com</a>
+          </article>
+          <article class="card">
+            <h3>AMD Ryzen 9000 (Zen 5)</h3>
+            <time datetime="2024-08-08">8 августа 2024</time>
+            <p>Процессоры на архитектуре Zen 5 для платформы AM5 с поддержкой DDR5 и PCIe 5.0.</p>
+            <a href="https://www.amd.com/en/products/processors/desktops/ryzen.html" target="_blank" rel="noopener">amd.com</a>
+          </article>
+          <article class="card">
+            <h3>Intel Core Ultra 200S</h3>
+            <time datetime="2024-10-24">24 октября 2024</time>
+            <p>Настольные процессоры Arrow Lake с встроенным NPU для ИИ-задач, сокет LGA1851, только DDR5.</p>
+            <a href="https://www.intel.com/content/www/us/en/products/details/processors/core-ultra.html" target="_blank" rel="noopener">intel.com</a>
+          </article>
+          <article class="card">
+            <h3>NVMe Gen5 SSD</h3>
+            <time datetime="2024-11-01">2024–2025</time>
+            <p>SSD PCIe 5.0 достигают скоростей чтения ~14 ГБ/с (например, Samsung 9100 PRO), требуют активного охлаждения.</p>
+            <a href="https://semiconductor.samsung.com/consumer-storage/" target="_blank" rel="noopener">samsung.com</a>
+          </article>
+          <article class="card">
+            <h3>Secure Boot: обновление сертификатов</h3>
+            <time datetime="2025-06-01">2025</time>
+            <p>Microsoft обновляет сертификаты UEFI Secure Boot 2011 года, срок действия которых истекает в 2026 году.</p>
+            <a href="https://support.microsoft.com/topic/windows-secure-boot-certificate-expiration-and-ca-updates-7ff40d33-95dc-4c3c-8725-a9b95457578e" target="_blank" rel="noopener">support.microsoft.com</a>
+          </article>
+        </div>
+        <p class="news__updated">Последнее обновление сайта: <time id="lastUpdated"></time></p>
+      </section>
+
+      <section class="feedback" id="feedback" aria-labelledby="feedbackTitle">
+        <h2 id="feedbackTitle">✉️ Задать вопрос по теме</h2>
+        <form class="form" id="feedbackForm" novalidate>
+          <div class="form__field">
+            <label for="fName">Имя</label>
+            <input id="fName" name="name" type="text" aria-describedby="fNameErr">
+            <span class="form__error" id="fNameErr" aria-live="polite"></span>
+          </div>
+          <div class="form__field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" aria-describedby="fEmailErr">
+            <span class="form__error" id="fEmailErr" aria-live="polite"></span>
+          </div>
+          <div class="form__field">
+            <label for="fTopic">Тема</label>
+            <select id="fTopic" name="topic" aria-describedby="fTopicErr"><option value="">— выберите тему —</option></select>
+            <span class="form__error" id="fTopicErr" aria-live="polite"></span>
+          </div>
+          <div class="form__field">
+            <label for="fMsg">Сообщение</label>
+            <textarea id="fMsg" name="message" rows="4" aria-describedby="fMsgErr"></textarea>
+            <span class="form__error" id="fMsgErr" aria-live="polite"></span>
+          </div>
+          <button class="btn" type="submit">Отправить</button>
+          <p class="form__success" id="formSuccess" role="status" hidden></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Назаренко Роман, группа 2ПВТ-25-2. СРС 1.2 «Обслуживание и настройка ПК».</p>
+    <p>Источники указаны в каждой теме и в блоке <a href="#news">«Новости и тренды»</a>.</p>
+    <button class="btn" type="button" id="footerTop">Наверх ↑</button>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Прокрутить наверх">↑</button>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__box">
+      <button class="modal__close" id="modalClose" type="button" aria-label="Закрыть окно">×</button>
+      <h3 id="modalTitle"></h3>
+      <img id="modalImg" src="media/img/avatar.svg" alt="">
+    </div>
+  </div>
+</body>
+</html>
