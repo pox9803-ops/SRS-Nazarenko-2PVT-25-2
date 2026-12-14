@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 7. Время жизни и область действия переменных в VBA — СРС Назаренко Р.</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">📚 СРС · Назаренко Роман · 2 ПВТ 25-2</a><a href="../../srs-2-vba/index.html">СРС по VBA</a></div></header>
+<main class="wrap doc">
+<h1>Тема 7. Время жизни и область действия переменных в VBA</h1>
+<p><em>Назаренко Роман Павлович, 2 ПВТ 25-2. Форма контроля: работа на ПК.</em></p>
+<h2>Область действия (видимость)</h2>
+<div class="table-wrap"><table><thead><tr><th>Уровень</th><th>Где объявлена</th><th>Как</th><th>Кто видит</th></tr></thead><tbody><tr><td>Процедуры (локальная)</td><td>Внутри <code>Sub</code>/<code>Function</code></td><td><code>Dim x</code></td><td>Только эта процедура</td></tr><tr><td>Модуля</td><td>В начале модуля</td><td><code>Dim x</code> / <code>Private x</code></td><td>Все процедуры модуля</td></tr><tr><td>Проекта (глобальная)</td><td>В начале стандартного модуля</td><td><code>Public x</code></td><td>Все модули проекта</td></tr></tbody></table></div>
+<h2>Время жизни</h2>
+<div class="table-wrap"><table><thead><tr><th>Вид</th><th>Сколько живёт значение</th></tr></thead><tbody><tr><td>Локальная <code>Dim</code></td><td>Только пока выполняется процедура, при следующем вызове обнуляется</td></tr><tr><td><code>Static</code></td><td>Сохраняется между вызовами процедуры</td></tr><tr><td>Модуля / <code>Public</code></td><td>Пока открыт проект (до закрытия книги, <code>End</code> или сброса VBA)</td></tr></tbody></table></div>
+<h2>Практическая работа</h2>
+<pre><code class="lang-vba">Public gReportTitle As String   ' глобальная
+Private mRunCount As Long       ' уровня модуля
+
+Public Sub LifetimeDemo()
+    Dim localCounter As Long
+    Static staticCounter As Long
+    localCounter = localCounter + 1
+    staticCounter = staticCounter + 1
+    mRunCount = mRunCount + 1
+    Debug.Print "Local="; localCounter; " Static="; staticCounter; " Module="; mRunCount
+End Sub</code></pre>
+<p>Запустим <code>LifetimeDemo</code> три раза подряд (F5) и посмотрим окно Immediate:</p>
+<pre><code class="lang-">Local= 1  Static= 1  Module= 1
+Local= 1  Static= 2  Module= 2
+Local= 1  Static= 3  Module= 3</code></pre>
+<p>Локальная переменная каждый раз начинается заново, статическая и переменная модуля накапливают значение.</p>
+<h2>Рекомендации</h2>
+<ul><li>Всегда пишите <code>Option Explicit</code>, чтобы все переменные были явно объявлены.</li><li>Делайте область видимости минимальной: по умолчанию локальная, глобальные — только при необходимости.</li><li>Используйте префиксы: <code>g</code> — глобальные, <code>m</code> — уровня модуля.</li></ul>
+</main>
+<footer class="foot">© 2026 Назаренко Роман Павлович, группа 2 ПВТ 25-2</footer>
+</body>
+</html>

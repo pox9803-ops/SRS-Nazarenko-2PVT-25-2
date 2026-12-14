@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 6. Организация хранения и обработки данных средствами VBA — СРС Назаренко Р.</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">📚 СРС · Назаренко Роман · 2 ПВТ 25-2</a><a href="../../srs-2-vba/index.html">СРС по VBA</a></div></header>
+<main class="wrap doc">
+<h1>Тема 6. Организация хранения и обработки данных средствами VBA</h1>
+<p><em>Назаренко Роман Павлович, 2 ПВТ 25-2. Форма контроля: работа на ПК.</em></p>
+<h2>Где хранить данные в VBA</h2>
+<div class="table-wrap"><table><thead><tr><th>Средство</th><th>Особенность</th><th>Пример</th></tr></thead><tbody><tr><td>Переменные</td><td>Одно значение</td><td><code>Dim total As Double</code></td></tr><tr><td>Константы</td><td>Неизменяемое значение</td><td><code>Const VAT As Double = 0.12</code></td></tr><tr><td>Статические массивы</td><td>Фиксированный размер</td><td><code>Dim m(1 To 12) As Long</code></td></tr><tr><td>Динамические массивы</td><td><code>ReDim</code>, <code>ReDim Preserve</code></td><td><code>ReDim days(1 To n)</code></td></tr><tr><td>Массив из диапазона</td><td>Быстрая обработка листа</td><td><code>arr = Range("E2:E51").Value</code></td></tr><tr><td>Коллекция <code>Collection</code></td><td>Список объектов</td><td><code>col.Add item</code></td></tr><tr><td>Словарь <code>Dictionary</code></td><td>Пары ключ–значение</td><td><code>dict("Ким") = 1000</code></td></tr><tr><td>Пользовательский тип</td><td>Запись из нескольких полей</td><td><code>Type Sale … End Type</code></td></tr><tr><td>Лист Excel</td><td>Постоянное хранение</td><td><code>Worksheets("Данные")</code></td></tr></tbody></table></div>
+<h2>Практика 1. Диапазон → массив → сумма</h2>
+<pre><code class="lang-vba">data = Worksheets("Данные").Range("E2:E51").Value   ' двумерный массив (50 × 1)
+For i = LBound(data, 1) To UBound(data, 1)
+    sum = sum + data(i, 1)
+Next i</code></pre>
+<p>Работа с массивом в памяти в десятки раз быстрее, чем обращение к каждой ячейке.</p>
+<h2>Практика 2. Динамический массив</h2>
+<pre><code class="lang-vba">Dim days() As String
+ReDim days(1 To 3)
+days(1) = "Пн": days(2) = "Вт": days(3) = "Ср"
+ReDim Preserve days(1 To 4)   ' Preserve сохраняет старые значения
+days(4) = "Чт"
+Debug.Print Join(days, ", ")   ' Пн, Вт, Ср, Чт</code></pre>
+<h2>Практика 3. Словарь: итоги по менеджерам</h2>
+<pre><code class="lang-vba">Set dict = CreateObject("Scripting.Dictionary")
+For i = 2 To lastRow
+    key = ws.Cells(i, 2).Value
+    dict(key) = dict(key) + ws.Cells(i, 5).Value
+Next i</code></pre>
+<h2>Практика 4. Пользовательский тип</h2>
+<pre><code class="lang-vba">Type Sale
+    Manager As String
+    Amount As Currency
+    SaleDate As Date
+End Type
+
+Dim s As Sale
+s.Manager = "Ким": s.Amount = 150000: s.SaleDate = Date</code></pre>
+<p>Полный код: <code>ArrayDemo</code>, <code>AddTotalsByManager</code> в <a href="../vba/Nazarenko_SRS.bas.html"><code>Nazarenko_SRS.bas</code></a>.</p>
+</main>
+<footer class="foot">© 2026 Назаренко Роман Павлович, группа 2 ПВТ 25-2</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 1. Задачи и цели в проектировании кода — СРС Назаренко Р.</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">📚 СРС · Назаренко Роман · 2 ПВТ 25-2</a><a href="../../srs-2-vba/index.html">СРС по VBA</a></div></header>
+<main class="wrap doc">
+<h1>Тема 1. Задачи и цели в проектировании кода</h1>
+<p><em>Назаренко Роман Павлович, 2 ПВТ 25-2. Форма контроля: слайды (<a href="slides.html">slides.html</a>) + работа в VBA.</em></p>
+<h2>Цель и задача — в чём разница</h2>
+<ul><li><strong>Цель</strong> — конечный результат, ради которого пишется программа (<em>что</em> мы хотим получить). Пример: «Сократить время подготовки еженедельного отчёта по продажам с 2 часов до 1 минуты».</li><li><strong>Задачи</strong> — конкретные шаги для достижения цели (<em>как</em>). Пример: собрать данные, отсортировать, отфильтровать, посчитать итоги, оформить лист отчёта.</li></ul>
+<h2>Требования к цели (SMART)</h2>
+<div class="table-wrap"><table><thead><tr><th>Буква</th><th>Значение</th><th>Пример</th></tr></thead><tbody><tr><td>S</td><td>Конкретная</td><td>Отчёт по продажам менеджеров</td></tr><tr><td>M</td><td>Измеримая</td><td>≤ 1 минуты на формирование</td></tr><tr><td>A</td><td>Достижимая</td><td>Средствами Excel + VBA</td></tr><tr><td>R</td><td>Актуальная</td><td>Отчёт нужен каждую неделю</td></tr><tr><td>T</td><td>Ограничена во времени</td><td>Готово к концу семестра</td></tr></tbody></table></div>
+<h2>Этапы проектирования кода</h2>
+<ol><li>Анализ предметной области и постановка цели.</li><li>Декомпозиция цели на задачи.</li><li>Формулирование функциональных и нефункциональных требований.</li><li>Проектирование структуры (модули, процедуры, данные).</li><li>Кодирование.</li><li>Тестирование и анализ результатов.</li><li>Документирование и сопровождение.</li></ol>
+<h2>Практика в VBA</h2>
+<p>Цель «автоматизировать отчёт» разбита на задачи, каждая — отдельная процедура модуля <a href="../vba/Nazarenko_SRS.bas.html"><code>Nazarenko_SRS.bas</code></a>:</p>
+<div class="table-wrap"><table><thead><tr><th>Задача</th><th>Процедура</th></tr></thead><tbody><tr><td>Подготовить исходные данные</td><td><code>CreateTestData</code></td></tr><tr><td>Отсортировать и отфильтровать</td><td><code>BuildSalesReport</code></td></tr><tr><td>Посчитать итоги по менеджерам</td><td><code>AddTotalsByManager</code></td></tr><tr><td>Найти лист или создать его</td><td><code>GetOrCreateSheet</code></td></tr></tbody></table></div>
+<p>Такое разбиение делает код читаемым, позволяет тестировать задачи по отдельности и переиспользовать процедуры.</p>
+</main>
+<footer class="foot">© 2026 Назаренко Роман Павлович, группа 2 ПВТ 25-2</footer>
+</body>
+</html>

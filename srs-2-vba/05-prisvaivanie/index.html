@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 5. Оператор присваивания и работа с выражениями в VBA — СРС Назаренко Р.</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">📚 СРС · Назаренко Роман · 2 ПВТ 25-2</a><a href="../../srs-2-vba/index.html">СРС по VBA</a></div></header>
+<main class="wrap doc">
+<h1>Тема 5. Оператор присваивания и работа с выражениями в VBA</h1>
+<p><em>Назаренко Роман Павлович, 2 ПВТ 25-2. Форма контроля: работа на ПК.</em></p>
+<h2>Оператор присваивания</h2>
+<ul><li><code>переменная = выражение</code> — значение выражения записывается в переменную.</li><li><code>Let x = 5</code> — полная (устаревшая) форма, <code>Let</code> можно не писать.</li><li><code>Set ws = Worksheets("Лист1")</code> — для <strong>объектов</strong> обязательно <code>Set</code>.</li><li><code>Range("A1").Value = 10</code> — присваивание свойству объекта.</li></ul>
+<h2>Операции в выражениях</h2>
+<div class="table-wrap"><table><thead><tr><th>Тип</th><th>Операции</th><th>Пример</th><th>Результат</th></tr></thead><tbody><tr><td>Арифметические</td><td><code>+ - * / \ Mod ^</code></td><td><code>17 \ 5</code>, <code>17 Mod 5</code>, <code>2 ^ 10</code></td><td>3, 2, 1024</td></tr><tr><td>Строковые</td><td><code>&amp;</code></td><td><code>"SSD" &amp; " 1 ТБ"</code></td><td><code>SSD 1 ТБ</code></td></tr><tr><td>Сравнения</td><td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;= Like</code></td><td><code>"Ким" Like "К*"</code></td><td>True</td></tr><tr><td>Логические</td><td><code>And Or Not Xor</code></td><td><code>(5 &gt; 3) And (2 &gt; 4)</code></td><td>False</td></tr></tbody></table></div>
+<p><strong>Приоритет:</strong> <code>^</code> → унарный <code>-</code> → <code>* /</code> → <code>\</code> → <code>Mod</code> → <code>+ -</code> → <code>&amp;</code> → сравнения → <code>Not</code> → <code>And</code> → <code>Or</code>. Скобки меняют порядок.</p>
+<h2>Практическая работа</h2>
+<pre><code class="lang-vba">Public Sub AssignmentDemo()
+    Dim price As Currency, qty As Integer, total As Currency
+    Dim name As String, isBig As Boolean, ws As Worksheet
+
+    price = 12500
+    qty = 3
+    total = price * qty * (1 - 0.05)          ' 35 625
+    name = "Товар: " &amp; "SSD"
+    isBig = (total &gt; 30000) And (qty &gt;= 2)    ' True
+    Set ws = ActiveSheet
+    qty = qty + 1                             ' 4
+
+    Debug.Print name, total, isBig, qty, 17 \ 5, 17 Mod 5, 2 ^ 10
+End Sub</code></pre>
+<p>Результат в окне Immediate (<code>Ctrl+G</code>):</p>
+<pre><code class="lang-">Товар: SSD    35625    True    4    3    2    1024</code></pre>
+<h2>Типичные ошибки</h2>
+<ul><li>Забыли <code>Set</code> при присваивании объекта → ошибка 91.</li><li>Переполнение типа <code>Integer</code> (&gt; 32 767) → используйте <code>Long</code>.</li><li><code>"5" + 3</code> даёт 8, а <code>"5" &amp; 3</code> даёт <code>"53"</code>: для строк используйте <code>&amp;</code>.</li></ul>
+</main>
+<footer class="foot">© 2026 Назаренко Роман Павлович, группа 2 ПВТ 25-2</footer>
+</body>
+</html>

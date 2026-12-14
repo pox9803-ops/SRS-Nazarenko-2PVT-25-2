@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тема 2. Автоматизация сортировки, фильтрации и формирования отчётов — СРС Назаренко Р.</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html">📚 СРС · Назаренко Роман · 2 ПВТ 25-2</a><a href="../../srs-2-vba/index.html">СРС по VBA</a></div></header>
+<main class="wrap doc">
+<h1>Тема 2. Автоматизация сортировки, фильтрации и формирования отчётов</h1>
+<p><em>Назаренко Роман Павлович, 2 ПВТ 25-2. Форма контроля: работа в программе VBA / на ПК.</em></p>
+<h2>Задание</h2>
+<p>Есть таблица продаж (Дата, Менеджер, Товар, Кол-во, Сумма). Нужно макросом:</p>
+<ol><li>отсортировать данные по менеджеру (А→Я) и по сумме (по убыванию);</li><li>отобрать продажи больше 100 000;</li><li>вывести их на лист «Отчёт» и добавить итоги по каждому менеджеру.</li></ol>
+<h2>Основные средства VBA</h2>
+<div class="table-wrap"><table><thead><tr><th>Действие</th><th>Объект / метод</th></tr></thead><tbody><tr><td>Сортировка</td><td><code>Worksheet.Sort</code>, <code>SortFields.Add</code>, <code>.Apply</code> (или <code>Range.Sort</code>)</td></tr><tr><td>Фильтрация</td><td><code>Range.AutoFilter Field, Criteria1</code>, <code>AutoFilterMode = False</code></td></tr><tr><td>Копирование видимых строк</td><td><code>Range.SpecialCells(xlCellTypeVisible).Copy</code></td></tr><tr><td>Последняя строка</td><td><code>Cells(Rows.Count, 1).End(xlUp).Row</code></td></tr><tr><td>Ускорение</td><td><code>Application.ScreenUpdating = False</code></td></tr></tbody></table></div>
+<h2>Код (фрагмент)</h2>
+<pre><code class="lang-vba">With wsD.Sort
+    .SortFields.Clear
+    .SortFields.Add Key:=wsD.Range("B2:B" &amp; lastRow), Order:=xlAscending
+    .SortFields.Add Key:=wsD.Range("E2:E" &amp; lastRow), Order:=xlDescending
+    .SetRange rng
+    .Header = xlYes
+    .Apply
+End With
+
+rng.AutoFilter Field:=5, Criteria1:="&gt;100000"
+rng.SpecialCells(xlCellTypeVisible).Copy wsR.Range("A3")
+wsD.AutoFilterMode = False</code></pre>
+<p>Полный код: процедуры <code>CreateTestData</code> и <code>BuildSalesReport</code> в <a href="../vba/Nazarenko_SRS.bas.html"><code>Nazarenko_SRS.bas</code></a>.</p>
+<h2>Порядок выполнения на ПК</h2>
+<ol><li>Импортировать модуль, запустить <code>CreateTestData</code> — появится лист «Данные» с 50 строками.</li><li>Запустить <code>BuildSalesReport</code> — данные отсортированы, создан лист «Отчёт» с крупными продажами и итогами.</li></ol>
+<h2>Вывод</h2>
+<p>Ручная сортировка, фильтрация и подсчёт заняли бы несколько минут и могли привести к ошибкам. Макрос делает то же самое за секунду и одинаково каждый раз.</p>
+</main>
+<footer class="foot">© 2026 Назаренко Роман Павлович, группа 2 ПВТ 25-2</footer>
+</body>
+</html>
